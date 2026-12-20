@@ -1,0 +1,41 @@
+{
+  "name": "lexmx-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Instalador oficial de LexMX MCP: servidor jurídico local de México (33 jurisdicciones + SCJN) para Claude Desktop, Claude Code, Cursor, Antigravity, Gemini CLI, Codex y Hermes.",
+  "license": "MIT",
+  "bin": {
+    "lexmx-mcp": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "lexmx_mcp/",
+    "!lexmx_mcp/**/__pycache__/**",
+    "!lexmx_mcp/**/*.pyc",
+    "configs/",
+    "pyproject.toml",
+    "launcher_mcp.sh",
+    "install.sh",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/test_npx_installer.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Esauromano/lexmx-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude-desktop",
+    "mexico",
+    "derecho",
+    "leyes",
+    "scjn",
+    "lexmx"
+  ]
+}
