@@ -25,7 +25,6 @@ EXPECTED_TOOLS = {
     "lexmx_get_article",
     "lexmx_check_invalidez",
     "lexmx_verify_citations",
-    "lexmx_sync_corpus",
 }
 
 
@@ -118,7 +117,7 @@ class TestStandaloneLexMxMcp(unittest.TestCase):
                 params = StdioServerParameters(
                     command=LAUNCHER,
                     args=[],
-                    env={"LEXGRO_DATA_DIR": str(data_dir)},
+                    env={"LEXGRO_DATA_DIR": str(data_dir), "LEXMX_LOCAL_ONLY": "1"},
                 )
                 async with stdio_client(params) as (read, write):
                     async with ClientSession(read, write) as session:

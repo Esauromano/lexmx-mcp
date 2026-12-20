@@ -53,10 +53,10 @@ test('package.json defines zero-dependency npx bin and required files', () => {
   }
 });
 
-test('parseArgs defaults to claude-desktop and federal sync', () => {
+test('parseArgs defaults to claude-desktop and zero-download remote mode (sync none)', () => {
   const opts = parseArgs([]);
   assert.deepEqual(opts.clients, ['claude-desktop']);
-  assert.equal(opts.syncScope, 'federal');
+  assert.equal(opts.syncScope, 'none');
   assert.equal(opts.dryRun, false);
   assert.equal(opts.help, false);
 });

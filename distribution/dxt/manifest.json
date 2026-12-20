@@ -2,9 +2,9 @@
   "dxt_version": "0.1",
   "name": "lexmx-mcp",
   "display_name": "LexMX — Legislación de México, SCJN y Derechos Humanos",
-  "version": "1.1.0",
-  "description": "Servidor MCP jurídico local de México: 33 jurisdicciones (Federación + 32 entidades), tratados internacionales, Corte IDH, jurisprudencia SCJN, registro de invalidez constitucional y auditor determinista de citas.",
-  "long_description": "LexMX MCP conecta a Claude Desktop con bases SQLite FTS5 locales que contienen legislación federal, los 32 estados de la República Mexicana, tratados internacionales de derechos humanos, criterios de la Corte IDH, jurisprudencia de la SCJN y alertas de invalidez constitucional. Incluye verificación determinista de citas para prevenir alucinaciones jurídicas.",
+  "version": "1.2.0",
+  "description": "Servidor MCP jurídico de México en modo consulta remota (cero descargas locales): 33 jurisdicciones, tratados internacionales, Corte IDH, jurisprudencia SCJN, registro de invalidez constitucional y auditor determinista de citas.",
+  "long_description": "LexMX MCP conecta a Claude Desktop directamente con el servidor jurídico de LexMX en Hugging Face Space (sin descargar bases de datos locales: 0 MB en disco). Consulta legislación federal, los 32 estados de la República Mexicana, tratados internacionales de derechos humanos, sentencias de la Corte IDH, jurisprudencia SCJN y alertas de invalidez constitucional con verificación determinista de citas.",
   "author": {
     "name": "LexMX / Esauromano",
     "url": "https://github.com/Esauromano/lexmx-mcp"
@@ -13,7 +13,7 @@
     "type": "git",
     "url": "https://github.com/Esauromano/lexmx-mcp.git"
   },
-  "homepage": "https://github.com/Esauromano/lexmx-mcp",
+  "homepage": "https://esauromano-lexmx.hf.space/mcp",
   "license": "MIT",
   "keywords": [
     "mexico",
@@ -38,15 +38,15 @@
   "tools": [
     {
       "name": "lexmx_status",
-      "description": "Devuelve el estado del servidor MCP de LexMX, jurisdicciones indexadas localmente y totales nacionales."
+      "description": "Devuelve el estado del servidor remoto de LexMX, jurisdicciones indexadas y totales nacionales."
     },
     {
       "name": "lexmx_list_jurisdictions",
-      "description": "Lista las 33 jurisdicciones de México (Federación + 32 estados), tratados internacionales, Corte IDH y jurisprudencia SCJN con estado de indexación local."
+      "description": "Lista las 33 jurisdicciones de México (Federación + 32 estados), tratados internacionales, Corte IDH y jurisprudencia SCJN disponibles en vivo."
     },
     {
       "name": "lexmx_search",
-      "description": "Busca artículos y fundamentos legales en LexMX mediante FTS5, expansión jurídica mexicana, RRF y alertas de invalidez SCJN."
+      "description": "Busca artículos y fundamentos legales en vivo en LexMX mediante FTS5, expansión jurídica mexicana, RRF y alertas de invalidez SCJN (sin descargas locales)."
     },
     {
       "name": "lexmx_list_norms",
@@ -54,7 +54,7 @@
     },
     {
       "name": "lexmx_get_article",
-      "description": "Lee el texto íntegro de artículos exactos en SQLite local junto con sus relaciones del grafo normativo."
+      "description": "Lee el texto íntegro de artículos exactos junto con sus relaciones del grafo normativo."
     },
     {
       "name": "lexmx_check_invalidez",
@@ -63,10 +63,6 @@
     {
       "name": "lexmx_verify_citations",
       "description": "Audita determinísticamente un borrador jurídico contra los hits recuperados (guardrail anti false-pass)."
-    },
-    {
-      "name": "lexmx_sync_corpus",
-      "description": "Descarga bases SQLite oficiales desde Hugging Face (esauromano/lexgro-corpus) al directorio local."
     }
   ],
   "compatibility": {
@@ -77,7 +73,7 @@
       "linux"
     ],
     "runtimes": {
-      "node": ">=22.5.0"
+      "node": ">=18.0.0"
     }
   }
 }

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline';
@@ -27,7 +28,6 @@ const EXPECTED_TOOLS = [
   'lexmx_get_article',
   'lexmx_check_invalidez',
   'lexmx_verify_citations',
-  'lexmx_sync_corpus',
 ];
 
 // ---------------------------------------------------------------------------
@@ -264,7 +264,7 @@ describe('Opción 1: Anthropic Desktop Extensions (.mcpb y .dxt)', () => {
     const manifest = JSON.parse(entries.get('manifest.json').toString('utf8'));
     assert.equal(manifest.dxt_version, '0.1');
     assert.equal(manifest.name, 'lexmx-mcp');
-    assert.equal(manifest.version, '1.1.0');
+    assert.equal(manifest.version, '1.2.0');
     assert.equal(manifest.server?.type, 'node');
     assert.equal(manifest.server?.entry_point, 'dist/index.mjs');
     assert.equal(manifest.server?.mcp_config?.command, 'node');
@@ -278,11 +278,85 @@ describe('Opción 1: Anthropic Desktop Extensions (.mcpb y .dxt)', () => {
     const packagedIndex = entries.get('dist/index.mjs').toString('utf8');
     const sourceIndex = fs.readFileSync(DXT_SERVER_ENTRY, 'utf8');
     assert.equal(packagedIndex, sourceIndex, 'dist/index.mjs empaquetado debe coincidir con el código fuente');
+    assert.ok(!packagedIndex.includes("import fs from 'node:fs'"), 'El cliente remoto no debe escribir en disco');
+    assert.ok(!packagedIndex.includes('node:sqlite'), 'El cliente remoto no debe requerir Node 22.5 (node:sqlite)');
+    assert.ok(!packagedIndex.includes('lexmx_sync_corpus'), 'No debe exponer descarga de bases locales');
   });
 
-  it('ejecuta el servidor MCP pure-Node.js sobre stdio real (initialize, tools/list, status, search, verify_citations)', async () => {
-    const { dataDir, cleanup, isRealCorpus } = await resolveTestDataDir();
-    const client = createMcpStdioClient(DXT_SERVER_ENTRY, { LEXGRO_DATA_DIR: dataDir });
+  it('ejecuta el servidor MCP pure-Node.js sobre stdio real en modo consulta remota sin descargas', async () => {
+    const sampleHit = {
+      article_id: 1,
+      citation_tag: '[LFT.pdf · Artículo 48 · p.18]',
+      jurisdiccion: 'federal',
+      jurisdiccion_label: 'Federación (México)',
+      archivo: 'LFT.pdf',
+      titulo: 'Ley Federal del Trabajo',
+      clasificacion: 'Ley Federal',
+      anio: '2025',
+      ambito: 'Federal',
+      vigencia: 'Vigente',
+      articulo_ref: 'Artículo 48',
+      pagina: 18,
+      score: 0.99,
+      pdf_url: 'https://esauromano-lexmx.hf.space/pdf/federal/LFT.pdf#page=18',
+      official_source_url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf',
+      texto: 'Artículo 48.- El trabajador podrá solicitar ante la Autoridad Conciliadora o el Tribunal que se le reinstale o que se le indemnice con el importe de tres meses de salario por despido injustificado.',
+    };
+
+    const mockServer = http.createServer((req, res) => {
+      const chunks = [];
+      req.on('data', (c) => chunks.push(c));
+      req.on('end', () => {
+        const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        const tname = body.params?.name;
+        let payload = {};
+        if (tname === 'lexmx_status') {
+          payload = {
+            server: 'lexmx-mcp',
+            version: '1.2.0',
+            source: 'hf_space_live',
+            jurisdictions_indexed_count: 36,
+            jurisdictions_total_catalog: 36,
+            total_articulos_indexed: 232480,
+          };
+        } else if (tname === 'lexmx_list_jurisdictions') {
+          payload = {
+            source: 'hf_space_live',
+            count: 6,
+            jurisdictions: [
+              { slug: 'federal', indexed: true },
+              { slug: 'guerrero', indexed: true },
+              { slug: 'ciudad-de-mexico', indexed: true },
+              { slug: 'tratados-internacionales', indexed: true },
+              { slug: 'corte-idh', indexed: true },
+              { slug: 'jurisprudencia-scjn', indexed: true },
+            ],
+          };
+        } else if (tname === 'lexmx_search') {
+          payload = { source: 'hf_space_live', total_hits: 1, hits: [sampleHit], invalidity_alerts: [] };
+        } else if (tname === 'lexmx_list_norms') {
+          payload = { source: 'hf_space_live', total_matching: 1, returned: 1, normas: [{ archivo: 'LFT.pdf', titulo: 'Ley Federal del Trabajo' }] };
+        } else if (tname === 'lexmx_get_article') {
+          payload = { source: 'hf_space_live', count: 1, articles: [sampleHit] };
+        } else if (tname === 'lexmx_check_invalidez') {
+          payload = { source: 'hf_space_live', local_registry_count: 1, local_registry: [], scjn_federal_count: 1, scjn_federal: [] };
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(
+          JSON.stringify({
+            jsonrpc: '2.0',
+            id: body.id,
+            result: { content: [{ type: 'text', text: JSON.stringify(payload) }], isError: false },
+          })
+        );
+      });
+    });
+
+    await new Promise((resolve) => mockServer.listen(0, '127.0.0.1', resolve));
+    const port = mockServer.address().port;
+    const client = createMcpStdioClient(DXT_SERVER_ENTRY, {
+      LEXMX_REMOTE_URL: `http://127.0.0.1:${port}/api/mcp`,
+    });
 
     try {
       // 1. initialize
@@ -293,6 +367,7 @@ describe('Opción 1: Anthropic Desktop Extensions (.mcpb y .dxt)', () => {
       });
       assert.equal(initRes.jsonrpc, '2.0');
       assert.equal(initRes.result?.serverInfo?.name, 'lexmx-mcp');
+      assert.equal(initRes.result?.serverInfo?.version, '1.2.0');
       assert.equal(initRes.result?.protocolVersion, '2024-11-05');
       assert.ok(initRes.result?.capabilities?.tools, 'Debe anunciar capabilities.tools');
 
@@ -301,29 +376,26 @@ describe('Opción 1: Anthropic Desktop Extensions (.mcpb y .dxt)', () => {
       const pingRes = await client.request('ping', {});
       assert.deepEqual(pingRes.result, {});
 
-      // 3. tools/list (8 herramientas exactas)
+      // 3. tools/list (7 herramientas exactas de solo consulta)
       const listRes = await client.request('tools/list', {});
       const toolNames = (listRes.result?.tools || []).map((t) => t.name);
       assert.deepEqual(toolNames, EXPECTED_TOOLS);
 
-      // 4. lexmx_status
+      // 4. lexmx_status remoto
       const statusRes = await client.request('tools/call', { name: 'lexmx_status', arguments: {} });
       assert.equal(statusRes.result?.isError, false);
       const statusData = JSON.parse(statusRes.result.content[0].text);
       assert.equal(statusData.server, 'lexmx-mcp');
-      assert.ok(statusData.total_jurisdicciones_catalogo >= 36, 'Debe incluir 33 jurisdicciones + 3 fuentes DH/SCJN');
-      assert.ok(statusData.total_articulos_locales > 0, 'Debe reportar artículos indexados localmente');
-      if (isRealCorpus) {
-        assert.ok(statusData.scjn_federal_enriched_count > 0, 'Debe leer scjn_federal_enriched.json');
-      }
+      assert.equal(statusData.source, 'hf_space_live');
+      assert.ok(statusData.total_articulos_indexed > 0);
 
-      // 5. lexmx_list_jurisdictions (incluye tratados-internacionales, corte-idh y jurisprudencia-scjn)
+      // 5. lexmx_list_jurisdictions remoto
       const jurRes = await client.request('tools/call', {
         name: 'lexmx_list_jurisdictions',
         arguments: { only_indexed: false },
       });
       const jurData = JSON.parse(jurRes.result.content[0].text);
-      const slugs = new Set(jurData.jurisdicciones.map((j) => j.slug));
+      const slugs = new Set((jurData.jurisdictions || jurData.jurisdicciones).map((j) => j.slug));
       for (const requiredSlug of [
         'federal',
         'guerrero',
@@ -335,7 +407,7 @@ describe('Opción 1: Anthropic Desktop Extensions (.mcpb y .dxt)', () => {
         assert.ok(slugs.has(requiredSlug), `Falta jurisdicción '${requiredSlug}' en catálogo`);
       }
 
-      // 6. lexmx_search contra federal
+      // 6. lexmx_search remoto
       const searchRes = await client.request('tools/call', {
         name: 'lexmx_search',
         arguments: {
@@ -346,18 +418,19 @@ describe('Opción 1: Anthropic Desktop Extensions (.mcpb y .dxt)', () => {
       });
       assert.equal(searchRes.result?.isError, false);
       const searchData = JSON.parse(searchRes.result.content[0].text);
-      assert.ok(searchData.total_hits >= 1, 'lexmx_search debe devolver al menos 1 hit en federal');
+      assert.equal(searchData.source, 'hf_space_live');
+      assert.ok(searchData.total_hits >= 1);
       const firstHit = searchData.hits[0];
       assert.ok(firstHit.citation_tag.startsWith('[') && firstHit.citation_tag.endsWith(']'));
-      assert.ok(firstHit.texto.length > 20);
+      assert.ok(firstHit.official_source_url.startsWith('https://'));
 
-      // 7. lexmx_list_norms y lexmx_get_article
+      // 7. lexmx_list_norms y lexmx_get_article remotos
       const normsRes = await client.request('tools/call', {
         name: 'lexmx_list_norms',
         arguments: { jurisdiccion: 'federal', query: 'trabajo', limit: 10 },
       });
       const normsData = JSON.parse(normsRes.result.content[0].text);
-      assert.ok(normsData.total_matching >= 1, 'lexmx_list_norms debe hallar normas de trabajo');
+      assert.ok(normsData.total_matching >= 1);
 
       const artRes = await client.request('tools/call', {
         name: 'lexmx_get_article',
@@ -369,9 +442,9 @@ describe('Opción 1: Anthropic Desktop Extensions (.mcpb y .dxt)', () => {
         },
       });
       const artData = JSON.parse(artRes.result.content[0].text);
-      assert.ok(artData.count >= 1, 'lexmx_get_article debe recuperar el artículo exacto');
+      assert.ok(artData.count >= 1);
 
-      // 8. lexmx_check_invalidez
+      // 8. lexmx_check_invalidez remoto
       const invRes = await client.request('tools/call', {
         name: 'lexmx_check_invalidez',
         arguments: { tipo: 'all', limit: 10 },
@@ -380,7 +453,7 @@ describe('Opción 1: Anthropic Desktop Extensions (.mcpb y .dxt)', () => {
       assert.equal(typeof invData.local_registry_count, 'number');
       assert.equal(typeof invData.scjn_federal_count, 'number');
 
-      // 9. lexmx_verify_citations (caso válido)
+      // 9. lexmx_verify_citations (caso válido + official_sources)
       const validAnswer = `Conforme al marco laboral aplicable, procede la indemnización correspondiente ${firstHit.citation_tag}.`;
       const verifyOkRes = await client.request('tools/call', {
         name: 'lexmx_verify_citations',
@@ -390,6 +463,9 @@ describe('Opción 1: Anthropic Desktop Extensions (.mcpb y .dxt)', () => {
       assert.equal(verifyOk.ok, true, `Cita válida falló auditoría: ${JSON.stringify(verifyOk)}`);
       assert.equal(verifyOk.matched_citations.length, 1);
       assert.equal(verifyOk.invalid_citations.length, 0);
+      assert.ok(Array.isArray(verifyOk.official_sources) && verifyOk.official_sources.length === 1);
+      assert.equal(verifyOk.official_sources[0].official_source_url, sampleHit.official_source_url);
+      assert.ok(verifyOk.verification_scope.includes('DOF'));
 
       // 10. lexmx_verify_citations (caso fabricado / alucinación)
       const fakeAnswer = 'Según la ley inventada [ley_falsa_inexistente.pdf · Artículo 9999 · p.77], aplica multa automática.';
@@ -403,7 +479,7 @@ describe('Opción 1: Anthropic Desktop Extensions (.mcpb y .dxt)', () => {
       assert.ok(verifyBad.errors.length >= 1, 'Debe incluir errores descriptivos');
     } finally {
       await client.close();
-      cleanup();
+      await new Promise((resolve) => mockServer.close(resolve));
     }
   });
 });

@@ -53,7 +53,7 @@ export function expandHome(inputPath, homeDir = os.homedir()) {
 
 export function formatHelpText(version = getPackageVersion()) {
   return `LexMX MCP — Instalador oficial (v${version})
-Servidor jurídico local de México (33 jurisdicciones + invalidez SCJN + auditor de citas).
+Servidor jurídico de México en modo consulta remota (cero descargas de bases · 33 jurisdicciones + Tratados DH + Corte IDH + SCJN).
 
 Uso:
   npx github:Esauromano/lexmx-mcp [opciones]
@@ -69,11 +69,10 @@ Clientes (si no pasas ninguno, configura Claude Desktop automáticamente):
   --hermes              Configura Hermes (~/.hermes/config.yaml)
   --all                 Configura TODOS los clientes soportados
 
-Corpus y rutas:
-  --sync <scope>        Corpus a descargar desde Hugging Face tras instalar:
-                        federal (defecto, ~337 MB) | metadata (~3 MB) |
-                        guerrero (~286 MB) | <estado> | all (~1.3 GB) | none
-  --data-dir <ruta>     Carpeta para las bases SQLite (defecto: ~/.lexmx-mcp/data)
+Opciones:
+  --sync <scope>        Por defecto 'none' (solo consulta remota a Hugging Face Space, sin descargas).
+                        Opcional solo si deseas copia offline: federal | metadata | guerrero | <estado> | all | none
+  --data-dir <ruta>     Carpeta opcional para copias offline (defecto: ~/.lexmx-mcp/data)
   --install-dir <ruta>  Carpeta permanente del runtime (defecto: ~/.lexmx-mcp)
   --config-dir <ruta>   Carpeta alternativa para archivos de configuración (pruebas)
 
@@ -84,8 +83,7 @@ Utilidades:
 
 Ejemplos:
   npx github:Esauromano/lexmx-mcp
-  npx github:Esauromano/lexmx-mcp --sync metadata
-  npx github:Esauromano/lexmx-mcp --all --sync federal
+  npx github:Esauromano/lexmx-mcp --all
   npx github:Esauromano/lexmx-mcp --cursor --claude-desktop --dry-run
 `;
 }
@@ -94,7 +92,7 @@ export function parseArgs(argv) {
   const args = Array.isArray(argv) ? [...argv] : [];
   const clients = [];
   let explicitAll = false;
-  let syncScope = 'federal';
+  let syncScope = 'none';
   let dataDir = null;
   let installDir = null;
   let configDir = null;
