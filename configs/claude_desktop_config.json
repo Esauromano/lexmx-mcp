@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "lexmx": {
+      "command": "/RUTA/A/lexmx-mcp/launcher_mcp.sh",
+      "args": [],
+      "env": {
+        "LEXGRO_DATA_DIR": "/RUTA/A/.lexmx-mcp/data"
+      }
+    }
+  }
+}
