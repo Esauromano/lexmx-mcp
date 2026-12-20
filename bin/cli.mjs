@@ -15,19 +15,29 @@ export const ALL_CLIENTS = [
   'claude-code',
   'cursor',
   'antigravity',
+  'antigravity-desktop',
   'gemini',
   'codex',
   'hermes',
+  'windsurf',
+  'vscode',
+  'cline',
+  'opencode',
 ];
 
 const CLIENT_LABELS = {
   'claude-desktop': 'Claude Desktop',
   'claude-code': 'Claude Code CLI',
   cursor: 'Cursor',
-  antigravity: 'Antigravity',
+  antigravity: 'Antigravity CLI',
+  'antigravity-desktop': 'Antigravity Desktop',
   gemini: 'Gemini CLI',
-  codex: 'Codex CLI',
-  hermes: 'Hermes',
+  codex: 'OpenAI Codex CLI',
+  hermes: 'Hermes Agent',
+  windsurf: 'Windsurf (Cascade)',
+  vscode: 'VS Code / GitHub Copilot',
+  cline: 'Cline / Roo Code / DeepSeek',
+  opencode: 'OpenCode',
 };
 
 const VALID_SYNC_KEYWORDS = new Set(['metadata', 'federal', 'guerrero', 'all', 'none']);
@@ -62,12 +72,17 @@ Uso:
 Clientes (si no pasas ninguno, configura Claude Desktop automáticamente):
   --claude-desktop      Configura Claude Desktop (opción por defecto)
   --claude-code         Configura Claude Code CLI (~/.claude.json)
-  --cursor              Configura Cursor (~/.cursor/mcp.json)
-  --antigravity         Configura Antigravity (~/.gemini/config/mcp_config.json)
+  --antigravity         Configura Antigravity CLI (~/.gemini/config/mcp_config.json)
+  --antigravity-desktop Configura Antigravity Desktop (~/.gemini/antigravity/mcp_config.json)
+  --codex               Configura OpenAI Codex CLI (~/.codex/config.toml)
+  --hermes              Configura Hermes Agent (~/.hermes/config.yaml)
   --gemini              Configura Gemini CLI (~/.gemini/settings.json)
-  --codex               Configura Codex CLI (~/.codex/config.toml)
-  --hermes              Configura Hermes (~/.hermes/config.yaml)
-  --all                 Configura TODOS los clientes soportados
+  --cursor              Configura Cursor (~/.cursor/mcp.json)
+  --windsurf            Configura Windsurf / Cascade (~/.codeium/windsurf/mcp_config.json)
+  --vscode              Configura VS Code / GitHub Copilot (~/.vscode/mcp.json)
+  --cline / --deepseek  Configura Cline / Roo Code / DeepSeek (~/.cline/cline_mcp_settings.json)
+  --opencode            Configura OpenCode (~/.config/opencode/opencode.json)
+  --all                 Configura TODOS los clientes soportados (12 agentes)
 
 Opciones:
   --sync <scope>        Por defecto 'none' (solo consulta remota a Hugging Face Space, sin descargas).
@@ -156,6 +171,9 @@ export function parseArgs(argv) {
       case '--antigravity':
         addClient('antigravity');
         break;
+      case '--antigravity-desktop':
+        addClient('antigravity-desktop');
+        break;
       case '--gemini':
         addClient('gemini');
         break;
@@ -164,6 +182,19 @@ export function parseArgs(argv) {
         break;
       case '--hermes':
         addClient('hermes');
+        break;
+      case '--windsurf':
+        addClient('windsurf');
+        break;
+      case '--vscode':
+        addClient('vscode');
+        break;
+      case '--cline':
+      case '--deepseek':
+        addClient('cline');
+        break;
+      case '--opencode':
+        addClient('opencode');
         break;
       case '--sync': {
         const res = readValue('--sync', inlineValue, i);
@@ -268,12 +299,22 @@ export function resolveClientConfigPath(
         return p.join(configDir, 'cursor', 'mcp.json');
       case 'antigravity':
         return p.join(configDir, 'antigravity', 'mcp_config.json');
+      case 'antigravity-desktop':
+        return p.join(configDir, 'antigravity-desktop', 'mcp_config.json');
       case 'gemini':
         return p.join(configDir, 'gemini', 'settings.json');
       case 'codex':
         return p.join(configDir, 'codex', 'config.toml');
       case 'hermes':
         return p.join(configDir, 'hermes', 'config.yaml');
+      case 'windsurf':
+        return p.join(configDir, 'windsurf', 'mcp_config.json');
+      case 'vscode':
+        return p.join(configDir, 'vscode', 'mcp.json');
+      case 'cline':
+        return p.join(configDir, 'cline', 'cline_mcp_settings.json');
+      case 'opencode':
+        return p.join(configDir, 'opencode', 'opencode.json');
       default:
         throw new Error(`Cliente no soportado: ${client}`);
     }
@@ -295,12 +336,22 @@ export function resolveClientConfigPath(
       return p.join(homeDir, '.cursor', 'mcp.json');
     case 'antigravity':
       return p.join(homeDir, '.gemini', 'config', 'mcp_config.json');
+    case 'antigravity-desktop':
+      return p.join(homeDir, '.gemini', 'antigravity', 'mcp_config.json');
     case 'gemini':
       return p.join(homeDir, '.gemini', 'settings.json');
     case 'codex':
       return p.join(homeDir, '.codex', 'config.toml');
     case 'hermes':
       return p.join(homeDir, '.hermes', 'config.yaml');
+    case 'windsurf':
+      return p.join(homeDir, '.codeium', 'windsurf', 'mcp_config.json');
+    case 'vscode':
+      return p.join(homeDir, '.vscode', 'mcp.json');
+    case 'cline':
+      return p.join(homeDir, '.cline', 'cline_mcp_settings.json');
+    case 'opencode':
+      return p.join(xdgConfigHome || p.join(homeDir, '.config'), 'opencode', 'opencode.json');
     default:
       throw new Error(`Cliente no soportado: ${client}`);
   }

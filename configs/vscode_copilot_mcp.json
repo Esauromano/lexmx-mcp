@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "lexmx": {
+      "type": "http",
+      "url": "https://esauromano-lexmx.hf.space/api/mcp"
+    }
+  }
+}

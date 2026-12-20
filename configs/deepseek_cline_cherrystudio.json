@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lexmx": {
+      "type": "streamableHttp",
+      "url": "https://esauromano-lexmx.hf.space/api/mcp"
+    }
+  }
+}

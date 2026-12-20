@@ -234,7 +234,7 @@ test('mergeCodexTomlContent and mergeHermesYamlContent preserve existing servers
   assert.equal((mergedYaml.match(/^\s{2}lexmx:/gm) || []).length, 1);
 });
 
-test('configureClients with --all writes all 7 client configs into isolated --config-dir', () => {
+test('configureClients with --all writes all 12 client configs into isolated --config-dir', () => {
   const tmp = makeTempDir();
   try {
     const installDir = path.join(tmp, 'install');
@@ -251,7 +251,7 @@ test('configureClients with --all writes all 7 client configs into isolated --co
       dryRun: false,
     });
 
-    assert.equal(results.length, 7);
+    assert.equal(results.length, 12);
     for (const r of results) {
       assert.ok(!r.skipped, `${r.client} should not be skipped when configDir is provided`);
       assert.ok(fs.existsSync(r.filePath), `${r.filePath} should exist`);

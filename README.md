@@ -12,16 +12,23 @@ Conecta directamente a **Claude Desktop**, **Claude Code CLI**, **Cursor**, **An
 
 ## Cómo conectar o instalar (elige tu ruta preferida)
 
-### Opción 0 (Sin instalar nada): Conector Remoto Directo (Streamable HTTP)
+### Opción 0 (Sin instalar nada): Conector Remoto Directo para TODOS los agentes IA (Streamable HTTP)
 URL oficial en Hugging Face Space:
 ```text
 https://esauromano-lexmx.hf.space/api/mcp
 ```
 - **Claude Desktop (Connectors):** Configuración → Connectors → Agregar conector personalizado → pega la URL anterior.
-- **Claude Code CLI:**
-  ```bash
-  claude mcp add --transport http lexmx-hf https://esauromano-lexmx.hf.space/api/mcp
-  ```
+- **Claude Code CLI:** `claude mcp add --transport http lexmx https://esauromano-lexmx.hf.space/api/mcp`
+- **Google Antigravity (CLI & Desktop):** ver `configs/antigravity_cli_and_desktop.json` (`serverUrl`)
+- **OpenAI Codex CLI:** `codex mcp add lexmx --url https://esauromano-lexmx.hf.space/api/mcp` (o `configs/codex_config.toml`)
+- **Hermes Agent:** ver `configs/hermes_config.yaml`
+- **Gemini CLI:** ver `configs/gemini_cli_settings.json` (`httpUrl`)
+- **Cursor:** ver `configs/cursor_mcp.json` (`url`)
+- **Windsurf (Cascade):** ver `configs/windsurf_mcp.json` (`serverUrl`)
+- **VS Code / GitHub Copilot:** ver `configs/vscode_copilot_mcp.json` (`type: "http"`)
+- **DeepSeek (Cherry Studio / Cline / Roo Code / Open WebUI / Continue):** ver `configs/deepseek_cline_cherrystudio.json` (`type: "streamableHttp"`)
+- **ChatGPT (Developer Mode / Connectors):** pega directamente `https://esauromano-lexmx.hf.space/api/mcp`
+- **OpenCode / Zed / Goose:** ver `configs/opencode.json`
 
 ### Opción 1 (Windows y macOS sin consola): Extensión 1-Clic `.mcpb` para Claude Desktop
 No descarga bases de datos locales (0 escrituras en disco), no requiere `node:sqlite`, funciona con **Node.js 18+**:

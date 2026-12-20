@@ -1,4 +1,4 @@
+# OpenAI Codex CLI (~/.codex/config.toml)
+# O ejecuta: codex mcp add lexmx --url https://esauromano-lexmx.hf.space/api/mcp
 [mcp_servers.lexmx]
-command = "/RUTA/A/lexmx-mcp/launcher_mcp.sh"
-args = []
-env = { LEXGRO_DATA_DIR = "/RUTA/A/.lexmx-mcp/data" }
+url = "https://esauromano-lexmx.hf.space/api/mcp"

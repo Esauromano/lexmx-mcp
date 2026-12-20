@@ -1,0 +1,9 @@
+{
+  "mcp": {
+    "lexmx": {
+      "type": "remote",
+      "url": "https://esauromano-lexmx.hf.space/api/mcp",
+      "enabled": true
+    }
+  }
+}

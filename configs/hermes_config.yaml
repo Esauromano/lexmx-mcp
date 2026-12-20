@@ -1,0 +1,6 @@
+# Hermes Agent (~/.hermes/config.yaml)
+mcp_servers:
+  lexmx:
+    url: "https://esauromano-lexmx.hf.space/api/mcp"
+    enabled: true
+    timeout: 60
