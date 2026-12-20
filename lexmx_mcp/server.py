@@ -38,7 +38,7 @@ def _is_local_only() -> bool:
 
 
 def _resolve_data_dir() -> Path:
-    env_dir = os.environ.get("LEXGRO_DATA_DIR") or os.environ.get("LEXMX_DATA_DIR")
+    env_dir = os.environ.get("LEXMX_DATA_DIR") or os.environ.get("LEXGRO_DATA_DIR")
     if env_dir:
         return Path(env_dir).expanduser().resolve()
     local_data = REPO_ROOT / "data"
@@ -114,9 +114,10 @@ mcp = _MCPServer(
     "lexmx",
     instructions=(
         "Servidor MCP jurídico nacional e internacional de México (LexMX · modo consulta remota sin descargar bases · "
-        "33 jurisdicciones + Tratados Internacionales de Derechos Humanos + Sentencias Corte IDH + Jurisprudencias SCJN). "
+        "corpus `esauromano/lexmx-corpus` · 32 estados completos + Federación + Legislación Municipal (`municipales`) + "
+        "Tratados Internacionales de Derechos Humanos + Sentencias Corte IDH + Jurisprudencias SCJN). "
         "Flujo recomendado: 1) Busca fundamentos con `lexmx_search` (ej. 'federal', 'guerrero+federal', "
-        "'tratados-internacionales', 'corte-idh', 'jurisprudencia-scjn'); "
+        "'municipales+guerrero', 'tratados-internacionales', 'corte-idh', 'jurisprudencia-scjn'); "
         "2) Lee el texto íntegro y reformas con `lexmx_get_article`; "
         "3) Revisa alertas constitucionales con `lexmx_check_invalidez`; "
         "4) Cita siempre `[archivo · articulo_ref · p.X]` y audita tu borrador con `lexmx_verify_citations`."
@@ -165,7 +166,7 @@ def lexmx_status() -> dict[str, Any]:
 
 @mcp.tool()
 def lexmx_list_jurisdictions(only_indexed: bool = False) -> dict[str, Any]:
-    """Lista las 33 jurisdicciones de México + Tratados DH + Corte IDH + SCJN disponibles para consulta."""
+    """Lista las 33 jurisdicciones de México + Legislación Municipal + Tratados DH + Corte IDH + SCJN disponibles para consulta."""
     if not _is_local_only():
         return _call_remote_mcp("lexmx_list_jurisdictions", {"only_indexed": bool(only_indexed)})
     entries = get_engine().list_jurisdictions(only_indexed=bool(only_indexed))

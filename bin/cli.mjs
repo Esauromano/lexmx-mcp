@@ -270,7 +270,7 @@ export function buildMcpEntry({ installDir, dataDir, platform = process.platform
     command: venvPython,
     args: ['-m', 'lexmx_mcp.server'],
     env: {
-      LEXGRO_DATA_DIR: dataDir,
+      LEXMX_DATA_DIR: dataDir,
       PYTHONPATH: appDir,
       PYTHONUNBUFFERED: '1',
     },
@@ -582,14 +582,14 @@ set -euo pipefail
 
 export PYTHONPATH='${esc(appDir)}'${'${PYTHONPATH:+:${PYTHONPATH}}'}
 export PYTHONUNBUFFERED=1
-export LEXGRO_DATA_DIR="\${LEXGRO_DATA_DIR:-${esc(dataDir)}}"
+export LEXMX_DATA_DIR="\${LEXMX_DATA_DIR:-${esc(dataDir)}}"
 
 exec '${esc(venvPython)}' -m lexmx_mcp.server "$@"
 `;
 }
 
 export function generateCmdLauncher({ venvPython, appDir, dataDir }) {
-  return `@echo off\r\nsetlocal\r\nset "PYTHONPATH=${appDir};%PYTHONPATH%"\r\nset "PYTHONUNBUFFERED=1"\r\nif "%LEXGRO_DATA_DIR%"=="" set "LEXGRO_DATA_DIR=${dataDir}"\r\n"${venvPython}" -m lexmx_mcp.server %*\r\n`;
+  return `@echo off\r\nsetlocal\r\nset "PYTHONPATH=${appDir};%PYTHONPATH%"\r\nset "PYTHONUNBUFFERED=1"\r\nif "%LEXMX_DATA_DIR%"=="" set "LEXMX_DATA_DIR=${dataDir}"\r\n"${venvPython}" -m lexmx_mcp.server %*\r\n`;
 }
 
 export function copyAppRuntime(
@@ -801,7 +801,7 @@ export function syncCorpus({ venvPython, appDir, dataDir, syncScope, dryRun = fa
 
   const env = {
     ...process.env,
-    LEXGRO_DATA_DIR: dataDir,
+    LEXMX_DATA_DIR: dataDir,
     PYTHONPATH: appDir,
     PYTHONUNBUFFERED: '1',
   };
@@ -917,9 +917,11 @@ export function main(argv = process.argv.slice(2), env = process.env) {
       ? expandHome(opts.dataDir, homeDir)
       : opts.installDir
         ? path.join(installDir, 'data')
-        : env.LEXGRO_DATA_DIR
-          ? expandHome(env.LEXGRO_DATA_DIR, homeDir)
-          : path.join(installDir, 'data')
+        : env.LEXMX_DATA_DIR
+          ? expandHome(env.LEXMX_DATA_DIR, homeDir)
+          : env.LEXGRO_DATA_DIR
+            ? expandHome(env.LEXGRO_DATA_DIR, homeDir)
+            : path.join(installDir, 'data')
   );
   const configDir = opts.configDir ? path.resolve(expandHome(opts.configDir, homeDir)) : null;
 

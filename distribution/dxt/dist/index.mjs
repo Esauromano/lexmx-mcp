@@ -34,8 +34,9 @@ function getRemoteMcpUrl() {
 
 const SERVER_INSTRUCTIONS =
   'Servidor MCP jurídico nacional e internacional de México (LexMX · consulta remota en vivo, 0 descargas locales · ' +
-  '33 jurisdicciones + Tratados Internacionales de Derechos Humanos + Sentencias Corte IDH + Jurisprudencias SCJN). ' +
-  'Flujo recomendado: 1) Busca fundamentos con `lexmx_search` (ej. "federal", "guerrero+federal", ' +
+  'corpus `esauromano/lexmx-corpus` · 32 estados completos + Federación + Legislación Municipal (`municipales`) + ' +
+  'Tratados Internacionales de Derechos Humanos + Sentencias Corte IDH + Jurisprudencias SCJN). ' +
+  'Flujo recomendado: 1) Busca fundamentos con `lexmx_search` (ej. "federal", "guerrero+federal", "municipales+guerrero", ' +
   '"tratados-internacionales", "corte-idh", "jurisprudencia-scjn"); ' +
   '2) Lee el texto íntegro y reformas con `lexmx_get_article`; ' +
   '3) Revisa alertas constitucionales con `lexmx_check_invalidez`; ' +
@@ -277,7 +278,7 @@ export const TOOLS = [
         jurisdiccion: {
           type: 'string',
           description:
-            "Slug ('federal', 'guerrero', 'jalisco', 'ciudad-de-mexico', 'tratados-internacionales', 'corte-idh', 'jurisprudencia-scjn' o combinada 'guerrero+federal').",
+            "Slug ('federal', 'guerrero', 'jalisco', 'ciudad-de-mexico', 'municipales', 'tratados-internacionales', 'corte-idh', 'jurisprudencia-scjn' o combinada 'municipales+guerrero', 'guerrero+federal').",
           default: 'federal',
         },
         top_k: {

@@ -93,8 +93,19 @@ class TestStandaloneLexMxMcp(unittest.TestCase):
             eng = LexMxEngine(data_dir)
 
             jlist = eng.list_jurisdictions()
-            self.assertEqual(len(jlist), 36)
+            self.assertEqual(len(jlist), 37)
             self.assertTrue(any(j["slug"] == "federal" and j["indexed"] for j in jlist))
+            self.assertTrue(any(j["slug"] == "municipales" for j in jlist))
+
+            from lexmx_mcp.engine import HF_DATASET_ID, jurisdiction_label, validate_jurisdiction_slug
+
+            self.assertEqual(validate_jurisdiction_slug("municipales"), "municipales")
+            self.assertEqual(jurisdiction_label("municipales"), "Legislación Municipal (México)")
+            self.assertEqual(
+                jurisdiction_label("municipales+guerrero"),
+                "Legislación Municipal (México) + Guerrero",
+            )
+            self.assertEqual(HF_DATASET_ID, "esauromano/lexmx-corpus")
 
             res = eng.search("despido injustificado indemnización LFT", jurisdiccion="federal", top_k=3)
             self.assertEqual(res["total_hits"], 1)
@@ -117,7 +128,7 @@ class TestStandaloneLexMxMcp(unittest.TestCase):
                 params = StdioServerParameters(
                     command=LAUNCHER,
                     args=[],
-                    env={"LEXGRO_DATA_DIR": str(data_dir), "LEXMX_LOCAL_ONLY": "1"},
+                    env={"LEXMX_DATA_DIR": str(data_dir), "LEXMX_LOCAL_ONLY": "1"},
                 )
                 async with stdio_client(params) as (read, write):
                     async with ClientSession(read, write) as session:

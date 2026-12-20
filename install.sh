@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DATA_DIR="${LEXGRO_DATA_DIR:-${HOME}/.lexmx-mcp/data}"
+DATA_DIR="${LEXMX_DATA_DIR:-${LEXGRO_DATA_DIR:-${HOME}/.lexmx-mcp/data}}"
 SYNC_SCOPE="metadata"
 CLIENTS=()
 
@@ -61,7 +61,7 @@ fi
 if [[ "${SYNC_SCOPE}" != "none" ]]; then
   echo "==> 2/3 Sincronizando corpus LexMX (scope=${SYNC_SCOPE}) en ${DATA_DIR} ..."
   mkdir -p "${DATA_DIR}"
-  LEXGRO_DATA_DIR="${DATA_DIR}" "${SCRIPT_DIR}/.venv/bin/python" -c "
+  LEXMX_DATA_DIR="${DATA_DIR}" "${SCRIPT_DIR}/.venv/bin/python" -c "
 from pathlib import Path
 from lexmx_mcp.engine import LexMxEngine
 eng = LexMxEngine(Path('${DATA_DIR}'))
@@ -85,7 +85,7 @@ data_dir = sys.argv[2]
 clients = sys.argv[3:]
 home = pathlib.Path.home()
 
-entry = {"command": launcher, "args": [], "env": {"LEXGRO_DATA_DIR": data_dir}}
+entry = {"command": launcher, "args": [], "env": {"LEXMX_DATA_DIR": data_dir}}
 
 def upsert_json(path: pathlib.Path):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -109,7 +109,7 @@ for c in clients:
     elif c == "claude-code":
         if shutil.which("claude"):
             subprocess.run(["claude", "mcp", "remove", "-s", "user", "lexmx"], capture_output=True)
-            r = subprocess.run(["claude", "mcp", "add", "-s", "user", "lexmx", "-e", f"LEXGRO_DATA_DIR={data_dir}", "--", launcher], capture_output=True, text=True)
+            r = subprocess.run(["claude", "mcp", "add", "-s", "user", "lexmx", "-e", f"LEXMX_DATA_DIR={data_dir}", "--", launcher], capture_output=True, text=True)
             if r.returncode == 0:
                 print("   ✓ Claude Code CLI (~/.claude.json)")
             else:
@@ -129,7 +129,7 @@ for c in clients:
         if p.exists():
             shutil.copy2(p, p.with_suffix(".toml.bak-lexmx"))
         if "[mcp_servers.lexmx]" not in txt:
-            block = f'\n[mcp_servers.lexmx]\ncommand = "{launcher}"\nargs = []\nenv = {{ LEXGRO_DATA_DIR = "{data_dir}" }}\n'
+            block = f'\n[mcp_servers.lexmx]\ncommand = "{launcher}"\nargs = []\nenv = {{ LEXMX_DATA_DIR = "{data_dir}" }}\n'
             p.write_text(txt.rstrip() + ("\n" if txt.strip() else "") + block, encoding="utf-8")
         print(f"   ✓ {p}")
     elif c == "hermes":
@@ -142,7 +142,7 @@ for c in clients:
             hd["mcp_servers"]["lexmx"] = {
                 "command": launcher, "args": [], "enabled": True,
                 "lazy": True, "idle_timeout_seconds": 180, "timeout": 120,
-                "env": {"LEXGRO_DATA_DIR": data_dir},
+                "env": {"LEXMX_DATA_DIR": data_dir},
             }
             p.write_text(yaml.safe_dump(hd, sort_keys=False, allow_unicode=True), encoding="utf-8")
             print(f"   ✓ {p}")

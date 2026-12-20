@@ -133,7 +133,7 @@ if (-not (Test-Path -LiteralPath $DataDir)) {
 
 # 3. Construir entrada MCP para LexMX
 $envObj = [ordered]@{
-    LEXGRO_DATA_DIR = $DataDir
+    LEXMX_DATA_DIR = $DataDir
 }
 
 if ($useExe) {

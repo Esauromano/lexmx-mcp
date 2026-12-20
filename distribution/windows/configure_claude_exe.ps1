@@ -98,7 +98,7 @@ $lexmxEntry = [ordered]@{
     command = $resolvedExe
     args    = [string[]]@()
     env     = [ordered]@{
-        LEXGRO_DATA_DIR = $DataDir
+        LEXMX_DATA_DIR = $DataDir
     }
 }
 

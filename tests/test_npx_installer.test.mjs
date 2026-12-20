@@ -144,7 +144,7 @@ test('buildMcpEntry uses permanent venv python on POSIX and Windows without bash
   });
   assert.equal(posixEntry.command, '/Users/ana/.lexmx-mcp/venv/bin/python');
   assert.deepEqual(posixEntry.args, ['-m', 'lexmx_mcp.server']);
-  assert.equal(posixEntry.env.LEXGRO_DATA_DIR, '/Users/ana/.lexmx-mcp/data');
+  assert.equal(posixEntry.env.LEXMX_DATA_DIR, '/Users/ana/.lexmx-mcp/data');
   assert.equal(posixEntry.env.PYTHONPATH, '/Users/ana/.lexmx-mcp/app');
   assert.equal(posixEntry.env.PYTHONUNBUFFERED, '1');
   assert.ok(!posixEntry.command.includes('_npx'));

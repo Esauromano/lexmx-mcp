@@ -12,16 +12,21 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Sequence
 
-HF_DATASET_ID = os.environ.get("LEXGRO_CORPUS_DATASET", "esauromano/lexgro-corpus")
+HF_DATASET_ID = (
+    os.environ.get("LEXMX_CORPUS_DATASET")
+    or os.environ.get("LEXGRO_CORPUS_DATASET")
+    or "esauromano/lexmx-corpus"
+)
 
 LEGAL_DISCLAIMER = (
     "Herramienta de investigación jurídica basada en documentos oficiales de la Federación, las 32 entidades "
-    "federativas de México, Tratados Internacionales de Derechos Humanos, Sentencias de la Corte Interamericana "
-    "de Derechos Humanos (Corte IDH) y Jurisprudencias/Criterios vigentes de la SCJN. No constituye asesoría legal "
-    "vinculante ni sustituye el criterio profesional; verifique siempre la publicación oficial vigente."
+    "federativas de México, Legislación Municipal, Tratados Internacionales de Derechos Humanos, Sentencias de la "
+    "Corte Interamericana de Derechos Humanos (Corte IDH) y Jurisprudencias/Criterios vigentes de la SCJN. No "
+    "constituye asesoría legal vinculante ni sustituye el criterio profesional; verifique siempre la publicación "
+    "oficial vigente."
 )
 
-# Catálogo oficial de las 33 jurisdicciones de México (Federación + 32 entidades)
+# Catálogo oficial de jurisdicciones de México (Federación + 32 estados + Municipal + Tratados DH + Corte IDH + SCJN)
 JURISDICTIONS_CATALOG: tuple[tuple[str, str, str], ...] = (
     ("federal", "Federación (México)", "00"),
     ("aguascalientes", "Aguascalientes", "01"),
@@ -56,6 +61,7 @@ JURISDICTIONS_CATALOG: tuple[tuple[str, str, str], ...] = (
     ("veracruz", "Veracruz", "30"),
     ("yucatan", "Yucatán", "31"),
     ("zacatecas", "Zacatecas", "32"),
+    ("municipales", "Legislación Municipal (México)", "90"),
     ("tratados-internacionales", "Tratados Internacionales (Derechos Humanos)", "91"),
     ("corte-idh", "Corte Interamericana de Derechos Humanos (Corte IDH)", "92"),
     ("jurisprudencia-scjn", "Jurisprudencias y Criterios Vigentes SCJN", "93"),
@@ -291,7 +297,7 @@ def verify_legal_answer(answer_text: str, hits: Sequence[dict[str, Any] | LegalH
 
 
 class LexMxEngine:
-    """Motor local multi-jurisdicción sobre las bases SQLite FTS5 de `esauromano/lexgro-corpus`."""
+    """Motor local multi-jurisdicción sobre las bases SQLite FTS5 de `esauromano/lexmx-corpus`."""
 
     def __init__(self, data_dir: Path) -> None:
         self.data_dir = data_dir.resolve()

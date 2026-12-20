@@ -315,18 +315,19 @@ describe('Opción 1: Anthropic Desktop Extensions (.mcpb y .dxt)', () => {
             server: 'lexmx-mcp',
             version: '1.2.0',
             source: 'hf_space_live',
-            jurisdictions_indexed_count: 36,
-            jurisdictions_total_catalog: 36,
+            jurisdictions_indexed_count: 37,
+            jurisdictions_total_catalog: 37,
             total_articulos_indexed: 232480,
           };
         } else if (tname === 'lexmx_list_jurisdictions') {
           payload = {
             source: 'hf_space_live',
-            count: 6,
+            count: 7,
             jurisdictions: [
               { slug: 'federal', indexed: true },
               { slug: 'guerrero', indexed: true },
               { slug: 'ciudad-de-mexico', indexed: true },
+              { slug: 'municipales', indexed: true },
               { slug: 'tratados-internacionales', indexed: true },
               { slug: 'corte-idh', indexed: true },
               { slug: 'jurisprudencia-scjn', indexed: true },
@@ -400,6 +401,7 @@ describe('Opción 1: Anthropic Desktop Extensions (.mcpb y .dxt)', () => {
         'federal',
         'guerrero',
         'ciudad-de-mexico',
+        'municipales',
         'tratados-internacionales',
         'corte-idh',
         'jurisprudencia-scjn',

@@ -5,11 +5,13 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PYTHONPATH="${SCRIPT_DIR}${PYTHONPATH:+:${PYTHONPATH}}"
 export PYTHONUNBUFFERED=1
 
-if [[ -z "${LEXGRO_DATA_DIR:-}" ]]; then
-  if [[ -d "${SCRIPT_DIR}/data" ]]; then
-    export LEXGRO_DATA_DIR="${SCRIPT_DIR}/data"
+if [[ -z "${LEXMX_DATA_DIR:-}" ]]; then
+  if [[ -n "${LEXGRO_DATA_DIR:-}" ]]; then
+    export LEXMX_DATA_DIR="${LEXGRO_DATA_DIR}"
+  elif [[ -d "${SCRIPT_DIR}/data" ]]; then
+    export LEXMX_DATA_DIR="${SCRIPT_DIR}/data"
   else
-    export LEXGRO_DATA_DIR="${HOME}/.lexmx-mcp/data"
+    export LEXMX_DATA_DIR="${HOME}/.lexmx-mcp/data"
   fi
 fi
 

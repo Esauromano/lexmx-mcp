@@ -19,7 +19,7 @@
 
 <p>
   <a href="https://esauromano-lexmx.hf.space/api/mcp"><img src="https://img.shields.io/badge/MCP_Endpoint-Streamable_HTTP_En_Vivo-10B981?style=flat-square&labelColor=111417" alt="MCP Endpoint" /></a>
-  <a href="https://huggingface.co/datasets/esauromano/lexgro-corpus"><img src="https://img.shields.io/badge/%F0%9F%93%9A_HF_Dataset-960k%2B_Art%C3%ADculos_%26_Tesis-D4B277?style=flat-square&labelColor=111417" alt="Dataset HF" /></a>
+  <a href="https://huggingface.co/datasets/esauromano/lexmx-corpus"><img src="https://img.shields.io/badge/%F0%9F%93%9A_HF_Dataset-960k%2B_Art%C3%ADculos_%26_Tesis-D4B277?style=flat-square&labelColor=111417" alt="Dataset HF" /></a>
   <a href="https://esauromano-lexmx.hf.space/invalidez"><img src="https://img.shields.io/badge/%F0%9F%8F%9B%EF%B8%8F_SCJN-54%2C284_Tesis_%26_Criterios-991B1B?style=flat-square&labelColor=111417" alt="SCJN" /></a>
   <img src="https://img.shields.io/badge/Versi%C3%B3n-v1.2.0-B89152?style=flat-square&labelColor=111417" alt="v1.2.0" />
   <img src="https://img.shields.io/badge/Disco-0_MB_(Solo_Consulta)-0F766E?style=flat-square&labelColor=111417" alt="0 MB en disco" />
@@ -30,7 +30,7 @@
 [🌐 Abrir LexMX en Hugging Face](https://esauromano-lexmx.hf.space) ·
 [🔌 Página MCP y Descargas](https://esauromano-lexmx.hf.space/mcp) ·
 [🏛️ Invalidez SCJN](https://esauromano-lexmx.hf.space/invalidez) ·
-[📚 Dataset en HF](https://huggingface.co/datasets/esauromano/lexgro-corpus) ·
+[📚 Dataset en HF](https://huggingface.co/datasets/esauromano/lexmx-corpus) ·
 [📦 Releases](https://github.com/Esauromano/lexmx-mcp/releases/tag/v1.2.0)
 
 ---
@@ -65,12 +65,13 @@
 
 ## ⚖️ Acervo Jurídico Oficial en Vivo
 
-Todos los datos provienen de fuentes oficiales y viven en el Dataset público [**`esauromano/lexgro-corpus`**](https://huggingface.co/datasets/esauromano/lexgro-corpus) servido en vivo por [**`esauromano-lexmx.hf.space`**](https://esauromano-lexmx.hf.space):
+Todos los datos provienen de fuentes oficiales y viven en el Dataset público [**`esauromano/lexmx-corpus`**](https://huggingface.co/datasets/esauromano/lexmx-corpus) servido en vivo por [**`esauromano-lexmx.hf.space`**](https://esauromano-lexmx.hf.space):
 
 | Fuente | Slug MCP | Cobertura | Fuentes Primarias Oficiales |
 | :--- | :--- | :--- | :--- |
 | 🇲🇽 **Legislación Federal** | `federal` | CPEUM, Códigos Nacionales/Federales (CNPP, CFF, CCF, CPF, LFT, Amparo) y Leyes Federales vigentes y abrogadas | Cámara de Diputados · DOF |
-| 🗺️ **32 Entidades Federativas** | `<estado>` *(ej. `guerrero`, `ciudad-de-mexico`, `jalisco`)* | Constituciones, Códigos Civiles/Penales/Procesales y Leyes Estatales · búsqueda combinada (`guerrero+federal`) | 32 Congresos Estatales · Periódicos Oficiales |
+| 🗺️ **32/32 Entidades Federativas Completas** | `<estado>` *(ej. `guerrero`, `ciudad-de-mexico`, `jalisco`)* | **32/32 estados completos** con Constituciones, Códigos Civiles/Penales/Procesales y Leyes Estatales · búsqueda combinada (`guerrero+federal`) | 32 Congresos Estatales · Periódicos Oficiales |
+| 🏘️ **Legislación Municipal** | `municipales` | Bandos de Policía y Gobierno, reglamentos municipales y ordenamientos locales de México · búsqueda combinada (`municipales+guerrero`, `municipales+federal`) | Ayuntamientos · Gacetas y Periódicos Oficiales |
 | 🌍 **Tratados Internacionales DH** | `tratados-internacionales` | **334 normas · 1,515 artículos/fichas** con doble índice FTS5 + vectorial (CADH / Pacto de San José, Protocolo de San Salvador, PIDCP, PIDESC, DUDH, CEDAW, OIT 169, Tortura, Discapacidad) | SCJN · Cámara de Diputados · ONU · OEA |
 | ⚖️ **Corte Interamericana (Corte IDH)** | `corte-idh` | **94 sentencias/OC oficiales · 1,053 secciones** con doble índice FTS5 + vectorial (*Campo Algodonero*, *Muelle Flores*, *ANCEJUB-SUNAT*, *Atenco*, *Fernández Ortega*, *Alvarado Espinoza*, *Digna Ochoa*) | Corte IDH · CNDH · SCJN DGDH |
 | 🏛️ **Jurisprudencias y Tesis SCJN (SJF)** | `jurisprudencia-scjn` | **52,610 registros · 54,284 secciones** con doble índice FTS5 + vectorial: **51,194 tesis del SJF** (**13,242 Jurisprudencias obligatorias** + **37,952 Tesis Aisladas**, 9a.–12a. Época) + 1,416 resoluciones DH, Acciones de Inconstitucionalidad y Declaratorias Generales, con enlace directo a `sjf2.scjn.gob.mx` | Suprema Corte de Justicia de la Nación (SCJN / SJF) |
@@ -221,11 +222,11 @@ En `~/.gemini/settings.json`:
 
 | # | Herramienta | Qué hace |
 | :---: | :--- | :--- |
-| 1 | `lexmx_search` | 🔍 Búsqueda jurídica híbrida (`FTS5 BM25 + expansión legal mexicana + RRF`) por ámbito simple o combinado (ej. `guerrero+federal`, `federal+tratados-internacionales+jurisprudencia-scjn`) con `official_source_url`. |
+| 1 | `lexmx_search` | 🔍 Búsqueda jurídica híbrida (`FTS5 BM25 + expansión legal mexicana + RRF`) por ámbito simple o combinado (ej. `guerrero+federal`, `municipales+guerrero`, `federal+tratados-internacionales+jurisprudencia-scjn`) con `official_source_url`. |
 | 2 | `lexmx_get_article` | 📖 Lectura íntegra de artículos exactos + aristas del grafo normativo (reformas, derogaciones y citas cruzadas). |
 | 3 | `lexmx_check_invalidez` | 🚨 Consulta del registro de Invalidez Constitucional (SCJN) y normas abrogadas federales y estatales. |
 | 4 | `lexmx_verify_citations` | ✅ Auditor determinista anti false-pass: valida `[archivo · articulo_ref · p.X]` contra los fragmentos recuperados y adjunta enlaces oficiales directos (`official_sources`: DOF / SCJN / Congreso / Corte IDH) para cotejo. |
-| 5 | `lexmx_list_jurisdictions` | 🗺️ Directorio oficial de 36 ámbitos (Federación + 32 estados + Tratados DH + Corte IDH + SCJN) con conteo en vivo. |
+| 5 | `lexmx_list_jurisdictions` | 🗺️ Directorio oficial de 37 ámbitos (Federación + 32/32 estados completos + Legislación Municipal + Tratados DH + Corte IDH + SCJN) con conteo en vivo. |
 | 6 | `lexmx_list_norms` | 📜 Explora constituciones, códigos, leyes, reglamentos, tratados y sentencias disponibles por ámbito. |
 | 7 | `lexmx_status` | 🩺 Estado instantáneo del servidor remoto en Hugging Face Space y totales indexados. |
 
@@ -237,7 +238,7 @@ En `~/.gemini/settings.json`:
 flowchart LR
     A["🤖 Agente IA<br/>Claude · Antigravity · Codex<br/>Hermes · DeepSeek · Cursor"] -->|"HTTPS POST JSON-RPC 2.0<br/>(0 MB locales)"| B["🌐 LexMX HF Space<br/>esauromano-lexmx.hf.space/api/mcp"]
     B --> C["⚡ Motor Híbrido LexMX<br/>SQLite FTS5 + RRF + NormGraph<br/>909k+ artículos"]
-    C --> D["📚 Corpus Oficial<br/>esauromano/lexgro-corpus<br/>33 MX · DH · Corte IDH · SCJN"]
+    C --> D["📚 Corpus Oficial<br/>esauromano/lexmx-corpus<br/>33 MX (32/32) · Municipal · DH · Corte IDH · SCJN"]
     B -->|"Citas verificadas +<br/>official_source_url"| A
 ```
 
