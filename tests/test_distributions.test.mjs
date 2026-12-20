@@ -18,7 +18,7 @@ const DXT_DIR = path.join(REPO_ROOT, 'distribution', 'dxt');
 const WIN_DIR = path.join(REPO_ROOT, 'distribution', 'windows');
 const WORKFLOW_PATH = path.join(REPO_ROOT, 'distribution', 'ci', 'build-windows-installer.yml');
 const DXT_SERVER_ENTRY = path.join(DXT_DIR, 'dist', 'index.mjs');
-const REAL_CORPUS_DIR = '/Users/Jairo/dev/Projects/lexmx/data';
+const REAL_CORPUS_DIR = process.env.LEXMX_TEST_CORPUS_DIR || '';
 
 const EXPECTED_TOOLS = [
   'lexmx_status',
@@ -78,7 +78,7 @@ function readZipEntries(zipPath) {
 }
 
 // ---------------------------------------------------------------------------
-// Fixture SQLite FTS5 de respaldo (usado en CI donde /Users/Jairo/... no existe)
+// Fixture SQLite FTS5 de respaldo (usado cuando no se define LEXMX_TEST_CORPUS_DIR)
 // ---------------------------------------------------------------------------
 
 async function resolveTestDataDir() {

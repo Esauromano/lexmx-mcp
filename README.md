@@ -254,7 +254,7 @@ flowchart LR
 
 ## 📦 Instaladores Descargables (Windows · macOS · Linux)
 
-Todos los artefactos están disponibles públicamente desde el Space de Hugging Face (sin requerir acceso al repositorio privado) y en [GitHub Releases (`v1.2.0`)](https://github.com/Esauromano/lexmx-mcp/releases/tag/v1.2.0):
+Todos los artefactos están disponibles públicamente desde el Space de Hugging Face y en [GitHub Releases (`v1.2.0`)](https://github.com/Esauromano/lexmx-mcp/releases/tag/v1.2.0):
 
 | Formato | Descarga Pública (HF Space) | Descripción |
 | :--- | :--- | :--- |
