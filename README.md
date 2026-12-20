@@ -9,7 +9,7 @@
 # ⚖️ LexMX MCP · Legislación de México, Derechos Humanos, Corte IDH y SCJN 🇲🇽
 
 **Servidor oficial Model Context Protocol & AI Agent Harness (`v1.2.0`) para LLMs y modelos en modo consulta remota (`0 descargas locales` · `0 MB en disco` · `Node.js 18+`)**  
-*Conecta en segundos cualquier **LLM / AI Model / Agent Harness** (Claude, Antigravity, Codex, Hermes, DeepSeek, Gemini, Cursor, Windsurf, Copilot y ChatGPT) con más de **909,758 artículos oficiales**.*
+*Conecta en segundos cualquier **LLM / AI Model / Agent Harness** (Claude, Antigravity, Codex, Hermes, DeepSeek, Gemini, Cursor, Windsurf, Copilot y ChatGPT) con más de **960,952 artículos y tesis oficiales** (búsqueda híbrida sintáctica FTS5 + semántica vectorial).*
 
 <p>
   <a href="https://esauromano-lexmx.hf.space"><img src="https://img.shields.io/badge/%F0%9F%8C%90_Web_App_HF_Space-esauromano--lexmx.hf.space-0F766E?style=for-the-badge&labelColor=111417" alt="LexMX HF Space" /></a>
@@ -19,8 +19,8 @@
 
 <p>
   <a href="https://esauromano-lexmx.hf.space/api/mcp"><img src="https://img.shields.io/badge/MCP_Endpoint-Streamable_HTTP_En_Vivo-10B981?style=flat-square&labelColor=111417" alt="MCP Endpoint" /></a>
-  <a href="https://huggingface.co/datasets/esauromano/lexgro-corpus"><img src="https://img.shields.io/badge/%F0%9F%93%9A_HF_Dataset-909k%2B_Art%C3%ADculos-D4B277?style=flat-square&labelColor=111417" alt="Dataset HF" /></a>
-  <a href="https://esauromano-lexmx.hf.space/invalidez"><img src="https://img.shields.io/badge/%F0%9F%8F%9B%EF%B8%8F_Registro_SCJN-Invalidez_%26_Abrogadas-991B1B?style=flat-square&labelColor=111417" alt="Invalidez SCJN" /></a>
+  <a href="https://huggingface.co/datasets/esauromano/lexgro-corpus"><img src="https://img.shields.io/badge/%F0%9F%93%9A_HF_Dataset-960k%2B_Art%C3%ADculos_%26_Tesis-D4B277?style=flat-square&labelColor=111417" alt="Dataset HF" /></a>
+  <a href="https://esauromano-lexmx.hf.space/invalidez"><img src="https://img.shields.io/badge/%F0%9F%8F%9B%EF%B8%8F_SCJN-54%2C284_Tesis_%26_Criterios-991B1B?style=flat-square&labelColor=111417" alt="SCJN" /></a>
   <img src="https://img.shields.io/badge/Versi%C3%B3n-v1.2.0-B89152?style=flat-square&labelColor=111417" alt="v1.2.0" />
   <img src="https://img.shields.io/badge/Disco-0_MB_(Solo_Consulta)-0F766E?style=flat-square&labelColor=111417" alt="0 MB en disco" />
   <img src="https://img.shields.io/badge/Node.js-%E2%89%A5_18-339933?style=flat-square&labelColor=111417" alt="Node 18+" />
@@ -71,13 +71,13 @@ Todos los datos provienen de fuentes oficiales y viven en el Dataset público [*
 | :--- | :--- | :--- | :--- |
 | 🇲🇽 **Legislación Federal** | `federal` | CPEUM, Códigos Nacionales/Federales (CNPP, CFF, CCF, CPF, LFT, Amparo) y Leyes Federales vigentes y abrogadas | Cámara de Diputados · DOF |
 | 🗺️ **32 Entidades Federativas** | `<estado>` *(ej. `guerrero`, `ciudad-de-mexico`, `jalisco`)* | Constituciones, Códigos Civiles/Penales/Procesales y Leyes Estatales · búsqueda combinada (`guerrero+federal`) | 32 Congresos Estatales · Periódicos Oficiales |
-| 🌍 **Tratados Internacionales DH** | `tratados-internacionales` | **334 normas · 1,515 artículos/fichas** (CADH / Pacto de San José, PIDCP, PIDESC, DUDH, CEDAW, OIT 169, Tortura, Discapacidad) | SCJN · Cámara de Diputados · ONU · OEA |
-| ⚖️ **Corte Interamericana (Corte IDH)** | `corte-idh` | **94 PDFs oficiales · 1,053 secciones** (*Campo Algodonero*, *Atenco*, *Fernández Ortega*, *Alvarado Espinoza*, *Digna Ochoa*, Opiniones Consultivas) | Corte IDH · CNDH · SCJN DGDH |
-| 🏛️ **Jurisprudencias y Criterios SCJN** | `jurisprudencia-scjn` | **1,416 resoluciones · 3,090 secciones** + Declaratorias Generales y Acciones de Inconstitucionalidad *(agente de actualización semanal)* | Suprema Corte de Justicia de la Nación (SCJN) |
+| 🌍 **Tratados Internacionales DH** | `tratados-internacionales` | **334 normas · 1,515 artículos/fichas** con doble índice FTS5 + vectorial (CADH / Pacto de San José, Protocolo de San Salvador, PIDCP, PIDESC, DUDH, CEDAW, OIT 169, Tortura, Discapacidad) | SCJN · Cámara de Diputados · ONU · OEA |
+| ⚖️ **Corte Interamericana (Corte IDH)** | `corte-idh` | **94 sentencias/OC oficiales · 1,053 secciones** con doble índice FTS5 + vectorial (*Campo Algodonero*, *Muelle Flores*, *ANCEJUB-SUNAT*, *Atenco*, *Fernández Ortega*, *Alvarado Espinoza*, *Digna Ochoa*) | Corte IDH · CNDH · SCJN DGDH |
+| 🏛️ **Jurisprudencias y Tesis SCJN (SJF)** | `jurisprudencia-scjn` | **52,610 registros · 54,284 secciones** con doble índice FTS5 + vectorial: **51,194 tesis del SJF** (**13,242 Jurisprudencias obligatorias** + **37,952 Tesis Aisladas**, 9a.–12a. Época) + 1,416 resoluciones DH, Acciones de Inconstitucionalidad y Declaratorias Generales, con enlace directo a `sjf2.scjn.gob.mx` | Suprema Corte de Justicia de la Nación (SCJN / SJF) |
 | 🚨 **Invalidez Constitucional y Abrogadas** | `lexmx_check_invalidez` | Alertas automáticas por artículo invalidado por la SCJN o norma abrogada · vista web en [`/invalidez`](https://esauromano-lexmx.hf.space/invalidez) | SCJN · DOF · Congresos Estatales |
 
 <div align="center">
-  <strong>📊 Totales en vivo:</strong> <code>909,758+ artículos y secciones indexadas</code> · <code>9,182 normas oficiales catalogadas</code> · <code>6,736 normas indexadas a texto completo</code>
+  <strong>📊 Totales en vivo:</strong> <code>960,952+ artículos, tesis y criterios indexados</code> · <code>60,376 normas y tesis catalogadas</code> · <code>Doble índice sintáctico (FTS5) + semántico (256D)</code>
 </div>
 
 ---
