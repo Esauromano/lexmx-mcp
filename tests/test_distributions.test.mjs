@@ -15,7 +15,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(REPO_ROOT, 'dist');
 const DXT_DIR = path.join(REPO_ROOT, 'distribution', 'dxt');
 const WIN_DIR = path.join(REPO_ROOT, 'distribution', 'windows');
-const WORKFLOW_PATH = path.join(REPO_ROOT, '.github', 'workflows', 'build-windows-installer.yml');
+const WORKFLOW_PATH = path.join(REPO_ROOT, 'distribution', 'ci', 'build-windows-installer.yml');
 const DXT_SERVER_ENTRY = path.join(DXT_DIR, 'dist', 'index.mjs');
 const REAL_CORPUS_DIR = '/Users/Jairo/dev/Projects/lexmx/data';
 
