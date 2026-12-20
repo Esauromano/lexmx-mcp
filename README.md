@@ -8,8 +8,8 @@
 
 # ⚖️ LexMX MCP · Legislación de México, Derechos Humanos, Corte IDH y SCJN 🇲🇽
 
-**Servidor oficial Model Context Protocol (`v1.2.0`) en modo consulta remota en vivo (`0 descargas locales` · `0 MB en disco` · `Node.js 18+`)**  
-*Conecta en segundos a Claude, Antigravity, Codex, Hermes, DeepSeek, Gemini, Cursor, Windsurf, Copilot y ChatGPT con más de **909,758 artículos oficiales**.*
+**Servidor oficial Model Context Protocol & AI Agent Harness (`v1.2.0`) para LLMs y modelos en modo consulta remota (`0 descargas locales` · `0 MB en disco` · `Node.js 18+`)**  
+*Conecta en segundos cualquier **LLM / AI Model / Agent Harness** (Claude, Antigravity, Codex, Hermes, DeepSeek, Gemini, Cursor, Windsurf, Copilot y ChatGPT) con más de **909,758 artículos oficiales**.*
 
 <p>
   <a href="https://esauromano-lexmx.hf.space"><img src="https://img.shields.io/badge/%F0%9F%8C%90_Web_App_HF_Space-esauromano--lexmx.hf.space-0F766E?style=for-the-badge&labelColor=111417" alt="LexMX HF Space" /></a>
