@@ -5,7 +5,7 @@
 ; Prerrequisito: dist\lexmx-mcp-win-x64.exe (generado con Bun --compile)
 
 #define MyAppName "LexMX MCP"
-#define MyAppVersion "1.1.0"
+#define MyAppVersion "1.2.0"
 #define MyAppPublisher "LexMX / Esauromano"
 #define MyAppURL "https://github.com/Esauromano/lexmx-mcp"
 #define MyAppExeName "lexmx-mcp.exe"

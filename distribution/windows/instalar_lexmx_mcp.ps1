@@ -211,6 +211,6 @@ Write-Host "[OK] Directorio de corpus local: $DataDir" -ForegroundColor Green
 Write-Host ""
 Write-Host "Siguiente paso:" -ForegroundColor Yellow
 Write-Host "  1. Cierra completamente Claude Desktop (incluyendo el ícono en la bandeja del sistema)." -ForegroundColor White
-Write-Host "  2. Vuelve a abrir Claude Desktop y verifica las 8 herramientas de 'lexmx'." -ForegroundColor White
-Write-Host "  3. En tu primer chat, pide: 'Ejecuta lexmx_sync_corpus para descargar federal'." -ForegroundColor White
+Write-Host "  2. Vuelve a abrir Claude Desktop y verifica las 7 herramientas de 'lexmx'." -ForegroundColor White
+Write-Host "  3. Listo al instante: consulta en vivo a https://esauromano-lexmx.hf.space/api/mcp (sin descargar bases)." -ForegroundColor White
 Write-Host ""
