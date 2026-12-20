@@ -15,10 +15,10 @@ from typing import Any, Sequence
 HF_DATASET_ID = os.environ.get("LEXGRO_CORPUS_DATASET", "esauromano/lexgro-corpus")
 
 LEGAL_DISCLAIMER = (
-    "Herramienta de investigación jurídica basada en documentos oficiales de la Federación y las 32 entidades "
-    "federativas de México. No constituye asesoría legal vinculante ni sustituye el criterio profesional; "
-    "verifique siempre el texto oficial publicado en el Diario Oficial de la Federación (DOF) o en el "
-    "Periódico Oficial estatal correspondiente."
+    "Herramienta de investigación jurídica basada en documentos oficiales de la Federación, las 32 entidades "
+    "federativas de México, Tratados Internacionales de Derechos Humanos, Sentencias de la Corte Interamericana "
+    "de Derechos Humanos (Corte IDH) y Jurisprudencias/Criterios vigentes de la SCJN. No constituye asesoría legal "
+    "vinculante ni sustituye el criterio profesional; verifique siempre la publicación oficial vigente."
 )
 
 # Catálogo oficial de las 33 jurisdicciones de México (Federación + 32 entidades)
@@ -56,6 +56,9 @@ JURISDICTIONS_CATALOG: tuple[tuple[str, str, str], ...] = (
     ("veracruz", "Veracruz", "30"),
     ("yucatan", "Yucatán", "31"),
     ("zacatecas", "Zacatecas", "32"),
+    ("tratados-internacionales", "Tratados Internacionales (Derechos Humanos)", "91"),
+    ("corte-idh", "Corte Interamericana de Derechos Humanos (Corte IDH)", "92"),
+    ("jurisprudencia-scjn", "Jurisprudencias y Criterios Vigentes SCJN", "93"),
 )
 
 _LABEL_BY_SLUG: dict[str, str] = {slug: nombre for slug, nombre, _ in JURISDICTIONS_CATALOG}

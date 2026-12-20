@@ -94,7 +94,7 @@ class TestStandaloneLexMxMcp(unittest.TestCase):
             eng = LexMxEngine(data_dir)
 
             jlist = eng.list_jurisdictions()
-            self.assertEqual(len(jlist), 33)
+            self.assertEqual(len(jlist), 36)
             self.assertTrue(any(j["slug"] == "federal" and j["indexed"] for j in jlist))
 
             res = eng.search("despido injustificado indemnización LFT", jurisdiccion="federal", top_k=3)

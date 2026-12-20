@@ -48,8 +48,10 @@ def get_engine() -> LexMxEngine:
 mcp = _MCPServer(
     "lexmx",
     instructions=(
-        "Servidor MCP jurídico nacional de México (LexMX · 33 jurisdicciones + SCJN). "
-        "Flujo recomendado: 1) Busca fundamentos con `lexmx_search` (ej. 'federal', 'guerrero+federal'); "
+        "Servidor MCP jurídico nacional e internacional de México (LexMX · 33 jurisdicciones + Tratados "
+        "Internacionales de Derechos Humanos + Sentencias Corte IDH + Jurisprudencias y Criterios Vigentes SCJN). "
+        "Flujo recomendado: 1) Busca fundamentos con `lexmx_search` (ej. 'federal', 'guerrero+federal', "
+        "'tratados-internacionales', 'corte-idh', 'jurisprudencia-scjn'); "
         "2) Lee el texto íntegro y reformas con `lexmx_get_article`; "
         "3) Revisa alertas constitucionales con `lexmx_check_invalidez`; "
         "4) Cita siempre `[archivo · articulo_ref · p.X]` y audita tu borrador con `lexmx_verify_citations`."
@@ -111,14 +113,14 @@ def lexmx_search(
     include_abrogadas: bool = False,
     clasificacion: str = "",
 ) -> dict[str, Any]:
-    """Busca artículos y fundamentos legales en LexMX (FTS5 + expansión legal mexicana + RRF + alertas SCJN).
+    """Busca artículos, tratados internacionales, sentencias Corte IDH y jurisprudencias SCJN en LexMX.
 
     Args:
-        question: Consulta jurídica o referencia de artículo (ej. 'despido injustificado indemnización LFT').
-        jurisdiccion: Slug ('federal', 'guerrero', 'jalisco', 'ciudad-de-mexico' o combinada 'guerrero+federal').
+        question: Consulta jurídica o referencia de artículo (ej. 'despido injustificado LFT', 'control de convencionalidad CADH', 'Campo Algodonero reparaciones').
+        jurisdiccion: Slug ('federal', 'guerrero', 'tratados-internacionales', 'corte-idh', 'jurisprudencia-scjn', o combinada como 'federal+tratados-internacionales+jurisprudencia-scjn').
         top_k: Máximo de fragmentos a recuperar (1 a 15).
         include_abrogadas: Si es True, incluye también normas abrogadas/históricas.
-        clasificacion: Filtro opcional (ej. 'Constitución', 'Código', 'Ley Estatal', 'Reglamento').
+        clasificacion: Filtro opcional (ej. 'Constitución', 'Código', 'Tratado Internacional', 'Sentencia Corte IDH', 'Jurisprudencia').
     """
     clean_q = (question or "").strip()
     if not clean_q:

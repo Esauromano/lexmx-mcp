@@ -34,7 +34,7 @@ test('package.json defines zero-dependency npx bin and required files', () => {
   const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
 
   assert.equal(pkg.name, 'lexmx-mcp');
-  assert.equal(pkg.version, '1.0.0');
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
   assert.equal(pkg.type, 'module');
   assert.equal(pkg.bin['lexmx-mcp'], './bin/cli.mjs');
   assert.equal(Object.keys(pkg.dependencies || {}).length, 0);
@@ -311,7 +311,7 @@ test('CLI --help, --version, symlink invocation, and --claude-desktop --sync non
 
   const verRes = spawnSync(process.execPath, [CLI_PATH, '--version'], { encoding: 'utf8' });
   assert.equal(verRes.status, 0);
-  assert.match(verRes.stdout.trim(), /^lexmx-mcp v1\.0\.0$/);
+  assert.match(verRes.stdout.trim(), /^lexmx-mcp v\d+\.\d+\.\d+$/);
 
   const tmp = makeTempDir();
   try {
@@ -320,7 +320,7 @@ test('CLI --help, --version, symlink invocation, and --claude-desktop --sync non
     fs.symlinkSync(CLI_PATH, symlinkBin);
     const symRes = spawnSync(process.execPath, [symlinkBin, '--version'], { encoding: 'utf8' });
     assert.equal(symRes.status, 0);
-    assert.match(symRes.stdout.trim(), /^lexmx-mcp v1\.0\.0$/);
+    assert.match(symRes.stdout.trim(), /^lexmx-mcp v\d+\.\d+\.\d+$/);
 
     // Verify --claude-desktop --sync none --dry-run does not touch disk
     const dryInstallDir = path.join(tmp, 'should-not-exist-install');

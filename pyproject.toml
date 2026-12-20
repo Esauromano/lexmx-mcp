@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lexmx-mcp"
-version = "1.0.0"
-description = "Servidor MCP oficial de LexMX: búsqueda jurídica híbrida en 33 jurisdicciones de México, invalidez SCJN y verificación de citas anti false-pass para Claude, Cursor, Antigravity, Codex y Hermes."
+version = "1.1.0"
+description = "Servidor MCP oficial de LexMX: legislación federal y 32 estados, Tratados Internacionales de Derechos Humanos, Sentencias Corte IDH, Jurisprudencias vigentes SCJN y verificación anti false-pass para Claude, Cursor, Antigravity, Codex y Hermes."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"

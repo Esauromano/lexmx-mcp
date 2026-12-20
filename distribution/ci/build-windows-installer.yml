@@ -1,0 +1,102 @@
+name: Build Windows Installer & Desktop Extensions
+
+on:
+  push:
+    tags:
+      - 'v*'
+  pull_request:
+    paths:
+      - 'distribution/**'
+      - 'scripts/build_distributions.mjs'
+      - 'tests/test_distributions.test.mjs'
+      - '.github/workflows/build-windows-installer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build .mcpb, .dxt, lexmx-mcp.exe & LexMX-MCP-Setup.exe
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Build Desktop Extensions (.mcpb / .dxt) & compile Windows .exe
+        run: node scripts/build_distributions.mjs --compile-exe
+
+      - name: Verify compiled lexmx-mcp-win-x64.exe responds to MCP initialize
+        shell: pwsh
+        run: |
+          $req = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"1.0.0"}}}'
+          $out = $req | & .\dist\lexmx-mcp-win-x64.exe
+          Write-Host "EXE response: $out"
+          if (-not ($out -match '"lexmx-mcp"')) {
+            throw "lexmx-mcp-win-x64.exe did not return valid MCP initialize response"
+          }
+
+      - name: Run distribution test suite
+        run: node --test tests/test_distributions.test.mjs
+
+      - name: Ensure Inno Setup (iscc) is installed
+        shell: pwsh
+        run: |
+          $iscc = Get-Command iscc -ErrorAction SilentlyContinue
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $innoDir = "C:\Program Files (x86)\Inno Setup 6"
+            if (Test-Path $innoDir) {
+              "$innoDir" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+            }
+          }
+
+      - name: Build LexMX-MCP-Setup.exe with Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = Get-Command iscc -ErrorAction SilentlyContinue
+          if (-not $iscc) {
+            $iscc = Get-Item "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          }
+          & $iscc.Source "distribution\windows\LexMX-MCP.iss"
+          if ($LASTEXITCODE -ne 0) {
+            throw "ISCC failed with exit code $LASTEXITCODE"
+          }
+          Get-ChildItem dist\ | Format-Table Name, Length
+
+      - name: Upload Windows & Desktop Extension artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: lexmx-mcp-distributions
+          path: |
+            dist/lexmx-mcp.mcpb
+            dist/lexmx-mcp.dxt
+            dist/instalar_lexmx_mcp.ps1
+            dist/Instalar_LexMX_MCP.bat
+            dist/configure_claude_exe.ps1
+            dist/LexMX-MCP.iss
+            dist/lexmx-mcp-win-x64.exe
+            dist/LexMX-MCP-Setup.exe
+
+      - name: Attach artifacts to GitHub Release (on v* tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/lexmx-mcp.mcpb
+            dist/lexmx-mcp.dxt
+            dist/instalar_lexmx_mcp.ps1
+            dist/Instalar_LexMX_MCP.bat
+            dist/lexmx-mcp-win-x64.exe
+            dist/LexMX-MCP-Setup.exe
